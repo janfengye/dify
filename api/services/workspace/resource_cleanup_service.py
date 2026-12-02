@@ -5,13 +5,14 @@ that publishing child tasks means their physical cleanup has completed.
 """
 
 import logging
+from collections.abc import Callable
 
 from sqlalchemy.orm import Session, sessionmaker
 
+from repositories.agent.agent_workspace_repository import AgentWorkspaceRepository
 from repositories.app.console_repository import ConsoleAppRepository
 from repositories.knowledge.dataset_repository import SQLAlchemyDatasetRepository
 from repositories.workspace.resource_cleanup_repository import WorkspaceResourceCleanupRepository
-from services.agent.home_snapshot_service import AgentHomeSnapshotService
 from services.agent.workspace_service import AgentWorkspaceService
 from services.app_service import AppService
 from services.knowledge.datasets.task_gateway import dispatch_dataset_cleanup
@@ -30,6 +31,7 @@ class WorkspaceResourceCleanupService:
         apps: ConsoleAppRepository,
         datasets: SQLAlchemyDatasetRepository,
         agent_resources: WorkspaceResourceCleanupRepository,
+        external_cleanup: Callable[[str], None] | None = None,
     ) -> None:
         # The session factory only serves existing services that require a
         # caller-owned session; drop it once they own their persistence.
@@ -37,9 +39,12 @@ class WorkspaceResourceCleanupService:
         self._apps = apps
         self._datasets = datasets
         self._agent_resources = agent_resources
+        self._external_cleanup = external_cleanup
 
     def cleanup(self, workspace_id: str) -> None:
         """Attempt all resource groups; propagate failures to the caller."""
+        if self._external_cleanup is not None:
+            self._external_cleanup(workspace_id)
         failures: list[str] = []
         app_ids = self._apps.list_workspace_app_ids(workspace_id)
         dataset_ids = self._datasets.list_workspace_dataset_ids(workspace_id)
@@ -86,7 +91,9 @@ class WorkspaceResourceCleanupService:
         workspace_ids = self._agent_resources.list_agent_workspace_ids(workspace_id)
         binding_ids = self._agent_resources.list_agent_workspace_binding_ids(workspace_id)
         with self._session_factory.begin() as session:
-            snapshot_ids = AgentHomeSnapshotService.retire_all_for_tenant(session=session, tenant_id=workspace_id)
+            snapshot_ids = AgentWorkspaceRepository(session=session).retire_home_snapshots_for_tenant(
+                tenant_id=workspace_id
+            )
             # Both retire calls skip resources that are no longer active.
             for resource_id in workspace_ids:
                 AgentWorkspaceService.retire_workspace(
