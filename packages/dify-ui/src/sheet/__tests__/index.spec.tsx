@@ -321,10 +321,38 @@ describe('Sheet', () => {
         for (const attribute of ['data-starting-style', 'data-ending-style']) {
           const rect = getRectWith(sheet, attribute)
           const distancePastEdge = offscreen === 'right' ? rect.left - viewportWidth : -rect.right
-          expect(distancePastEdge, attribute).toBeGreaterThanOrEqual(0)
+          expect(distancePastEdge, attribute).toBeGreaterThanOrEqual(32)
+          expect(document.documentElement.scrollWidth, attribute).toBeLessThanOrEqual(
+            window.innerWidth,
+          )
         }
       },
     )
+
+    it('should animate only translate and synchronize backdrop duration and easing', async () => {
+      const screen = await render(
+        <Sheet open>
+          <SheetContent>
+            <SheetTitle>Synced sheet</SheetTitle>
+          </SheetContent>
+        </Sheet>,
+      )
+
+      const sheet = screen.getByRole('dialog', { name: 'Synced sheet' }).element()
+      await expect.poll(() => getBackdrop()).not.toBeNull()
+      const backdrop = getBackdrop()!
+
+      const sheetStyle = getComputedStyle(sheet)
+      const backdropStyle = getComputedStyle(backdrop)
+
+      expect(sheetStyle.transitionProperty).toBe('translate')
+      expect(sheetStyle.transitionDuration).toBe('0.2s')
+      expect(sheetStyle.transitionTimingFunction).toBe('cubic-bezier(0.22, 1, 0.36, 1)')
+
+      expect(backdropStyle.transitionProperty).toBe('opacity')
+      expect(backdropStyle.transitionDuration).toBe(sheetStyle.transitionDuration)
+      expect(backdropStyle.transitionTimingFunction).toBe(sheetStyle.transitionTimingFunction)
+    })
   })
 
   describe('Header', () => {
@@ -353,6 +381,79 @@ describe('Sheet', () => {
       const withoutClose = getComputedStyle(screen.getByTestId('without-close').element())
       expect(withClose.paddingInlineEnd).toBe('44px')
       expect(withoutClose.paddingInlineEnd).toBe('16px')
+    })
+
+    it('should reserve enough height for the header close button when the title is visually hidden', async () => {
+      const onBodyClick = vi.fn()
+      const screen = await render(
+        <Sheet defaultOpen>
+          <SheetContent>
+            <SheetHeader data-testid="sheet-header">
+              <SheetTitle className="sr-only">Sidebar navigation</SheetTitle>
+              <SheetHeaderCloseButton aria-label="Close sheet" />
+            </SheetHeader>
+            <SheetBody data-testid="sheet-body">
+              <button type="button" onClick={onBodyClick} className="h-12 w-full">
+                Top body action
+              </button>
+            </SheetBody>
+          </SheetContent>
+        </Sheet>,
+      )
+
+      await expect.element(screen.getByRole('dialog', { name: 'Sidebar navigation' })).toBeVisible()
+
+      const headerRect = getRect(screen.getByTestId('sheet-header').element())
+      const closeButton = screen.getByRole('button', { name: 'Close sheet' })
+      const closeRect = getRect(closeButton.element())
+      const bodyRect = getRect(screen.getByTestId('sheet-body').element())
+
+      expect(headerRect.height).toBeGreaterThanOrEqual(42)
+      expect(headerRect.height).toBeGreaterThanOrEqual(closeRect.bottom - headerRect.top)
+      expect(closeRect.bottom).toBeLessThanOrEqual(headerRect.bottom)
+      expect(headerRect.bottom).toBeLessThanOrEqual(bodyRect.top)
+
+      await closeButton.click({ position: { x: 16, y: 28 } })
+      await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument()
+      expect(onBodyClick).not.toHaveBeenCalled()
+    })
+
+    it('should keep exact header height for a visible single-line title with a close button', async () => {
+      const screen = await render(
+        <Sheet open>
+          <SheetContent>
+            <SheetHeader data-testid="sheet-header">
+              <SheetTitle>Run details</SheetTitle>
+              <SheetHeaderCloseButton aria-label="Close sheet" />
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>,
+      )
+
+      await expect.element(screen.getByRole('dialog', { name: 'Run details' })).toBeVisible()
+
+      const headerRect = getRect(screen.getByTestId('sheet-header').element())
+      const closeRect = getRect(screen.getByRole('button', { name: 'Close sheet' }).element())
+
+      expect(headerRect.height).toBe(42)
+      expect(closeRect.bottom).toBeLessThanOrEqual(headerRect.bottom)
+    })
+
+    it('should not reserve close-button height when the header has a visually hidden title and no close button', async () => {
+      const screen = await render(
+        <Sheet open>
+          <SheetContent>
+            <SheetHeader data-testid="sheet-header">
+              <SheetTitle className="sr-only">Sidebar navigation</SheetTitle>
+            </SheetHeader>
+          </SheetContent>
+        </Sheet>,
+      )
+
+      await expect.element(screen.getByRole('dialog', { name: 'Sidebar navigation' })).toBeVisible()
+
+      const headerRect = getRect(screen.getByTestId('sheet-header').element())
+      expect(headerRect.height).toBe(18)
     })
   })
 
@@ -474,6 +575,79 @@ describe('Sheet', () => {
 
       const region = screen.getByRole('region', { name: 'Row fields' }).element()
       expect(getComputedStyle(region).overscrollBehaviorY).toBe('contain')
+    })
+
+    it('should match SheetBody bottom padding and scroll padding to whether SheetFooter is present', async () => {
+      const screen = await render(
+        <Sheet open>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Details</SheetTitle>
+            </SheetHeader>
+            <form className="flex min-h-0 flex-1 flex-col">
+              <SheetBody data-testid="sheet-body">
+                <p>Body content</p>
+              </SheetBody>
+            </form>
+            <SheetFooter>
+              <Button variant="primary">Save</Button>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>,
+      )
+
+      const bodyWithFooter = getComputedStyle(screen.getByTestId('sheet-body').element())
+      expect(bodyWithFooter.paddingTop).toBe('8px')
+      expect(bodyWithFooter.paddingBottom).toBe('8px')
+      expect(bodyWithFooter.scrollPaddingTop).toBe('8px')
+      expect(bodyWithFooter.scrollPaddingBottom).toBe('8px')
+
+      await screen.rerender(
+        <Sheet open>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Details</SheetTitle>
+            </SheetHeader>
+            <form className="flex min-h-0 flex-1 flex-col">
+              <SheetBody data-testid="sheet-body">
+                <p>Body content</p>
+              </SheetBody>
+            </form>
+          </SheetContent>
+        </Sheet>,
+      )
+
+      const bodyWithoutFooter = getComputedStyle(screen.getByTestId('sheet-body').element())
+      expect(bodyWithoutFooter.paddingTop).toBe('8px')
+      expect(bodyWithoutFooter.paddingBottom).toBe('16px')
+      expect(bodyWithoutFooter.scrollPaddingTop).toBe('8px')
+      expect(bodyWithoutFooter.scrollPaddingBottom).toBe('16px')
+    })
+
+    it('should preserve bottom inset when scrolling a deep item into view inside SheetBody', async () => {
+      const screen = await render(
+        <Sheet open>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Long details</SheetTitle>
+            </SheetHeader>
+            <SheetBody data-testid="sheet-body">
+              <div className="h-[1400px]" />
+              <button type="button" data-testid="deep-action">
+                Bottom action
+              </button>
+            </SheetBody>
+          </SheetContent>
+        </Sheet>,
+      )
+
+      const body = screen.getByTestId('sheet-body').element()
+      const deepAction = screen.getByTestId('deep-action').element()
+      deepAction.scrollIntoView({ block: 'nearest' })
+
+      const bodyRect = getRect(body)
+      const actionRect = getRect(deepAction)
+      expect(bodyRect.bottom - actionRect.bottom).toBeGreaterThanOrEqual(16)
     })
   })
 
