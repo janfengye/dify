@@ -1,13 +1,13 @@
 'use client'
 
-import type * as React from 'react'
 import type { InputGroupProps } from '../input-group'
 import type { MenuItemVariant as SharedMenuItemVariant } from '../internal/menu'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
+import * as React from 'react'
 import { cn } from '../cn'
 import { InputGroup } from '../input-group'
 import { focusRingClassName } from '../internal/focus'
-import { textControlGroupInputClassName } from '../internal/form-control'
+import { inputGroupInputVariants, InputGroupSizeContext } from '../internal/input-group-input'
 import {
   menuItemClassName,
   menuItemDestructiveClassName,
@@ -72,7 +72,7 @@ type MenuFilterProviderProps = BaseMenu.FilterProvider.Props
 type MenuFilterProviderChangeEventReason = BaseMenu.FilterProvider.ChangeEventReason
 type MenuFilterProviderChangeEventDetails = BaseMenu.FilterProvider.ChangeEventDetails
 
-type MenuInputGroupProps = InputGroupProps
+type MenuInputGroupProps = Omit<InputGroupProps, 'size'>
 
 // A dify-ui composition over `InputGroup` with the menu's input and clear parts; it carries no Base
 // UI state attributes. Laid out like the Combobox popup search, with a minimum width because the
@@ -89,7 +89,7 @@ function MenuInputGroup({ className, ...props }: MenuInputGroupProps) {
   return (
     <InputGroup
       className={cn(
-        'mx-1 mb-1 w-auto min-w-48 gap-0.5 px-2 has-[>input:focus]:not-has-[>input[data-highlighted]]:outline-none',
+        'mx-1 mb-1 w-auto min-w-48 has-[>input:focus]:not-has-[>input[data-highlighted]]:outline-none',
         className,
       )}
       {...props}
@@ -101,10 +101,11 @@ type MenuInputProps = BaseMenu.Input.Props
 
 // The group's padding and icon surround the input, so it keeps only a narrow inset.
 function MenuInput({ className, ...props }: MenuInputProps) {
+  const size = React.use(InputGroupSizeContext)
   return (
     <BaseMenu.Input
       className={(state) =>
-        cn(textControlGroupInputClassName, 'px-1', resolveClassName(className, state))
+        cn(inputGroupInputVariants({ size }), resolveClassName(className, state))
       }
       {...props}
     />
@@ -120,7 +121,7 @@ function MenuClear({ className, children, ...props }: MenuClearProps) {
     <BaseMenu.Clear
       className={(state) =>
         cn(
-          'flex size-5 shrink-0 items-center justify-center rounded-md text-text-tertiary outline-hidden hover:bg-components-input-bg-hover hover:text-text-secondary',
+          'flex size-5 shrink-0 items-center justify-center rounded-md text-text-tertiary outline-hidden hover:bg-state-base-hover hover:text-text-secondary',
           resolveClassName(className, state),
         )
       }
