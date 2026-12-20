@@ -272,6 +272,9 @@
     }
   },
   "web/app/components/api-key/dataset-scope-dialog.tsx": {
+    "dify/no-button-triggered-combobox": {
+      "count": 1
+    },
     "typescript/no-misused-promises": {
       "count": 1
     }
@@ -486,11 +489,6 @@
       "count": 1
     }
   },
-  "web/app/components/app/configuration/dataset-config/card-item/index.tsx": {
-    "no-restricted-imports": {
-      "count": 2
-    }
-  },
   "web/app/components/app/configuration/dataset-config/params-config/config-content.tsx": {
     "react/no-object-type-as-default-prop": {
       "count": 2
@@ -501,16 +499,8 @@
       "count": 1
     }
   },
-  "web/app/components/app/configuration/dataset-config/settings-modal/__tests__/index.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/app/configuration/dataset-config/settings-modal/index.tsx": {
     "eslint-react/use-state": {
-      "count": 1
-    },
-    "no-restricted-imports": {
       "count": 1
     },
     "typescript/no-explicit-any": {
@@ -732,6 +722,11 @@
   },
   "web/app/components/apps/app-list-dialogs.tsx": {
     "typescript/no-misused-promises": {
+      "count": 1
+    }
+  },
+  "web/app/components/apps/creators-filter.tsx": {
+    "dify/no-button-triggered-combobox": {
       "count": 1
     }
   },
@@ -1198,11 +1193,6 @@
       "count": 1
     }
   },
-  "web/app/components/base/features/new-feature-panel/conversation-opener/__tests__/drawer.browser.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/base/features/new-feature-panel/conversation-opener/index.tsx": {
     "dify/feature-boundary": {
       "count": 1
@@ -1219,11 +1209,6 @@
       "count": 2
     }
   },
-  "web/app/components/base/features/new-feature-panel/feature-panel-drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/base/features/new-feature-panel/file-upload/setting-content.tsx": {
     "dify/feature-boundary": {
       "count": 3
@@ -1237,9 +1222,6 @@
   "web/app/components/base/features/new-feature-panel/index.tsx": {
     "dify/feature-boundary": {
       "count": 4
-    },
-    "no-restricted-imports": {
-      "count": 1
     }
   },
   "web/app/components/base/features/new-feature-panel/moderation/moderation-setting-modal.tsx": {
@@ -1283,11 +1265,6 @@
   },
   "web/app/components/base/file-uploader/file-uploader-in-attachment/index.tsx": {
     "dify/prefer-react-component": {
-      "count": 1
-    }
-  },
-  "web/app/components/base/file-uploader/file-uploader-in-chat-input/__tests__/file-preview.browser.spec.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -1397,11 +1374,6 @@
       "count": 5
     }
   },
-  "web/app/components/base/image-uploader/__tests__/image-preview.browser.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/base/image-uploader/image-list.tsx": {
     "dify/prefer-react-component": {
       "count": 1
@@ -1437,11 +1409,6 @@
   },
   "web/app/components/base/markdown-blocks/link.tsx": {
     "typescript/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "web/app/components/base/markdown-blocks/mermaid-diagram/__tests__/diagram.browser.spec.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -1758,11 +1725,6 @@
       "count": 1
     }
   },
-  "web/app/components/datasets/common/image-previewer/__tests__/index.browser.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/datasets/common/image-previewer/index.tsx": {
     "typescript/no-floating-promises": {
       "count": 2
@@ -1914,6 +1876,11 @@
   },
   "web/app/components/datasets/create/website/watercrawl/options.tsx": {
     "typescript/no-explicit-any": {
+      "count": 1
+    }
+  },
+  "web/app/components/datasets/creator-filter.tsx": {
+    "dify/no-button-triggered-combobox": {
       "count": 1
     }
   },
@@ -2257,11 +2224,6 @@
       "count": 1
     }
   },
-  "web/app/components/datasets/hit-testing/__tests__/modify-retrieval-modal.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/datasets/hit-testing/components/query-input/__tests__/index.spec.tsx": {
     "typescript/no-misused-promises": {
       "count": 4
@@ -2276,18 +2238,10 @@
     "dify/no-mutation-policy-bypass": {
       "count": 2
     },
-    "no-restricted-imports": {
-      "count": 1
-    },
     "react/no-array-index-key": {
       "count": 2
     },
     "typescript/no-misused-promises": {
-      "count": 1
-    }
-  },
-  "web/app/components/datasets/hit-testing/modify-retrieval-modal.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -2330,9 +2284,6 @@
     }
   },
   "web/app/components/datasets/metadata/metadata-dataset/dataset-metadata-drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "typescript/no-misused-promises": {
       "count": 2
     }
@@ -2586,11 +2537,6 @@
   },
   "web/app/components/header/account-setting/members-page/transfer-ownership-content/index.tsx": {
     "typescript/no-misused-promises": {
-      "count": 1
-    }
-  },
-  "web/app/components/header/account-setting/members-page/transfer-ownership-content/member-selector.tsx": {
-    "react/no-object-type-as-default-prop": {
       "count": 1
     }
   },
@@ -3660,9 +3606,6 @@
     }
   },
   "web/app/components/tools/workflow-tool/index.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "react/no-array-index-key": {
       "count": 1
     }
@@ -4646,11 +4589,6 @@
   "web/app/components/workflow/nodes/knowledge-retrieval-v2/use-single-run-form-params.ts": {
     "react/refs": {
       "count": 3
-    }
-  },
-  "web/app/components/workflow/nodes/knowledge-retrieval/components/dataset-item.tsx": {
-    "no-restricted-imports": {
-      "count": 2
     }
   },
   "web/app/components/workflow/nodes/knowledge-retrieval/components/dataset-list.tsx": {
@@ -5728,6 +5666,11 @@
       "count": 1
     }
   },
+  "web/features/contacts/management/contact-details-panel.tsx": {
+    "dify/no-button-triggered-combobox": {
+      "count": 1
+    }
+  },
   "web/features/contacts/management/directory-page.tsx": {
     "typescript/no-misused-promises": {
       "count": 2
@@ -5765,6 +5708,11 @@
   },
   "web/features/dify-builder/interactions/resource/index.tsx": {
     "typescript/no-misused-promises": {
+      "count": 1
+    }
+  },
+  "web/features/dify-builder/interactions/resource/knowledge-picker.tsx": {
+    "dify/no-button-triggered-combobox": {
       "count": 1
     }
   },
@@ -5829,6 +5777,11 @@
       "count": 1
     }
   },
+  "web/features/logs/filters/log-multi-select.tsx": {
+    "dify/no-button-triggered-combobox": {
+      "count": 1
+    }
+  },
   "web/features/network-access/app-binding/index.tsx": {
     "eslint-react/no-unused-state": {
       "count": 2
@@ -5836,16 +5789,6 @@
   },
   "web/features/network-access/policy-editor/index.tsx": {
     "react/no-object-type-as-default-prop": {
-      "count": 1
-    }
-  },
-  "web/features/new-rag/agent-access/__tests__/mcp-connector-panel.browser.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/features/new-rag/agent-access/mcp-connector-panel.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -5908,11 +5851,6 @@
   "web/features/new-rag/documents/detail/workflow-boundary.tsx": {
     "react/exhaustive-effect-dependencies": {
       "count": 2
-    }
-  },
-  "web/features/new-rag/documents/metadata/drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 1
     }
   },
   "web/features/new-rag/documents/permission-recovery/recovery-boundary.tsx": {
@@ -6083,9 +6021,6 @@
   "web/features/skills/detail/builder/panel.tsx": {
     "react/exhaustive-effect-dependencies": {
       "count": 1
-    },
-    "react/preserve-manual-memoization": {
-      "count": 1
     }
   },
   "web/features/skills/detail/files/editor.tsx": {
@@ -6109,6 +6044,11 @@
   },
   "web/features/skills/detail/markdown/editor.tsx": {
     "react/exhaustive-effect-dependencies": {
+      "count": 1
+    }
+  },
+  "web/features/skills/detail/tags-editor.tsx": {
+    "dify/no-button-triggered-combobox": {
       "count": 1
     }
   },
@@ -6138,11 +6078,17 @@
     }
   },
   "web/features/tag-management/tag-filter.tsx": {
+    "dify/no-button-triggered-combobox": {
+      "count": 1
+    },
     "react/no-object-type-as-default-prop": {
       "count": 1
     }
   },
   "web/features/tag-management/tag-selector.tsx": {
+    "dify/no-button-triggered-combobox": {
+      "count": 1
+    },
     "react/no-object-type-as-default-prop": {
       "count": 1
     }

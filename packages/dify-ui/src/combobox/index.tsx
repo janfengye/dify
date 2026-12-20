@@ -5,6 +5,7 @@ import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
 import { cva } from 'class-variance-authority'
 import * as React from 'react'
 import { cn } from '../cn'
+import { filterEmptyClassName } from '../internal/filter'
 import { focusRingClassName, insetFocusRingClassName } from '../internal/focus'
 import {
   formLabelClassName,
@@ -40,8 +41,7 @@ type ComboboxHighlightEventDetails = BaseCombobox.Root.HighlightEventDetails
  * Groups all parts of a filterable combobox for selecting one or multiple predefined options.
  * Doesn't render its own HTML element.
  *
- * Supports inline input triggers, popup search inputs via `ComboboxTrigger`, and external surfaces
- * via `inline`.
+ * Supports an input that opens the popup and an always-visible list via `inline`.
  *
  * Upstream: [Base UI Combobox](https://base-ui.com/react/components/combobox)
  */
@@ -129,7 +129,7 @@ type ComboboxTriggerProps = BaseCombobox.Trigger.Props
 
 /**
  * Opens the combobox popup; carries only focus-ring styles so callers own its appearance directly
- * or via `render`.
+ * or via `render`. Render inside `ComboboxInputGroup`.
  * Renders a `<button>` element.
  */
 function ComboboxTrigger({ className, ...props }: ComboboxTriggerProps) {
@@ -151,10 +151,9 @@ const comboboxInputGroupVariants = cva(
   [
     textControlGroupClassName,
     'group/combobox items-center gap-0.5',
-    // Inside the popup the group is the search box and lines up with the options on 4px gutters.
     // The popup marks itself with a data attribute because a `role="dialog"` ancestor could also be
     // a Dialog hosting a field anchor.
-    'in-data-dify-combobox-popup:mx-1 in-data-dify-combobox-popup:mt-1 in-data-dify-combobox-popup:w-auto',
+    'in-data-dify-combobox-popup:m-2 in-data-dify-combobox-popup:w-auto',
   ],
   {
     variants: {
@@ -253,7 +252,6 @@ const comboboxControlVariants = cva(
 
 type ComboboxClearProps = BaseCombobox.Clear.Props
 
-// Same look as `MenuClear`; change both together.
 function ComboboxClear({ className, children, ...props }: ComboboxClearProps) {
   const size = React.use(ComboboxInputGroupSizeContext)
   return (
@@ -466,13 +464,13 @@ function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProps) {
 
 type ComboboxEmptyProps = BaseCombobox.Empty.Props
 
-// Same look as `MenuEmpty`; change both together.
 function ComboboxEmpty({ className, ...props }: ComboboxEmptyProps) {
   return (
     <BaseCombobox.Empty
       className={(state) =>
         cn(
-          'px-3 py-2 system-sm-regular text-text-tertiary empty:h-0 empty:p-0',
+          filterEmptyClassName,
+          'pt-2 empty:h-0 empty:p-0 in-[[data-dify-combobox-popup]:has(input)]:pt-0',
           resolveClassName(className, state),
         )
       }
