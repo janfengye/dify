@@ -1,8 +1,10 @@
 'use client'
 
-import type { AgentLogConversationItemResponse } from '@dify/contracts/api/console/agent/types.gen'
+import type {
+  AgentLogConversationItemResponse,
+  LogExportIdentityLabel,
+} from '@dify/contracts/api/console/agent/types.gen'
 import type { AgentLogsSort } from './components/logs-table'
-import type { LogIdentity } from '@/features/logs/filters/log-identity'
 import { createSheetHandle, Sheet, SheetContent } from '@langgenius/dify-ui/sheet'
 import { skipToken, useQuery } from '@tanstack/react-query'
 import { useAtomValue } from 'jotai'
@@ -67,7 +69,6 @@ export function AgentLogsPage({ agentId }: AgentLogsPageProps) {
   const [limit, setLimit] = useState(APP_PAGE_LIMIT)
   const [logSheet] = useState(() => createSheetHandle<AgentLogConversationItemResponse>())
   const popupRef = useRef<HTMLDivElement>(null)
-  const [selectedLogId, setSelectedLogId] = useState<string>()
   const periodItems = agentLogPeriods.map((period) => ({
     value: period,
     label: t(($) => $[`agentDetail.logs.filters.period.${period}`]),
@@ -108,8 +109,8 @@ export function AgentLogsPage({ agentId }: AgentLogsPageProps) {
     }),
   )
   const logs = logsQuery.data?.data ?? []
-  const listedIdentities = logs.flatMap((log): LogIdentity[] => {
-    const identities: LogIdentity[] = []
+  const listedIdentities = logs.flatMap((log): LogExportIdentityLabel[] => {
+    const identities: LogExportIdentityLabel[] = []
     const endUser = getAgentLogEndUser(log)
     if (endUser) identities.push(endUser)
     if (log.account_id)
@@ -158,8 +159,9 @@ export function AgentLogsPage({ agentId }: AgentLogsPageProps) {
 
           <AgentLogSourcePicker
             {...sourcePicker}
+            variant="toolbar"
             value={filters.sources}
-            onChange={(sources) => updateFilters({ sources })}
+            onValueChange={(sources) => updateFilters({ sources })}
           />
 
           <LogIdentityField
@@ -168,7 +170,7 @@ export function AgentLogsPage({ agentId }: AgentLogsPageProps) {
             params={{ agent_id: agentId }}
             options={identityOptions}
             value={filters.identities}
-            onChange={(identities) => {
+            onValueChange={(identities) => {
               captureSnapshotIfUnfiltered(identities.length > 0)
               updateFilters({ identities })
             }}
@@ -229,21 +231,14 @@ export function AgentLogsPage({ agentId }: AgentLogsPageProps) {
           logs={logsQuery.data}
           isPending={logsQuery.isPending}
           isPlaceholderData={logsQuery.isPlaceholderData}
-          selectedLogId={selectedLogId}
           sort={sort}
           logSheet={logSheet}
-          onSelectLog={(log) => setSelectedLogId(log.id)}
           isError={logsQuery.isError && !logsQuery.isFetching}
           onRefresh={() => void logsQuery.refetch()}
         />
       </div>
 
-      <Sheet
-        handle={logSheet}
-        onOpenChange={(open) => {
-          if (!open) setSelectedLogId(undefined)
-        }}
-      >
+      <Sheet handle={logSheet}>
         {({ payload }) => (
           <SheetContent ref={popupRef} initialFocus={popupRef} className="w-150">
             {payload && <AgentLogDetailPanel agentId={agentId} log={payload} />}
