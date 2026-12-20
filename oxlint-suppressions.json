@@ -9,11 +9,6 @@
       "count": 1
     }
   },
-  "packages/dify-ui-docs/content/components/file-tree/demos/hero.tsx": {
-    "dify/prefer-react-component": {
-      "count": 1
-    }
-  },
   "packages/dify-ui-docs/src/ui/api-reference.tsx": {
     "react/no-object-type-as-default-prop": {
       "count": 2
@@ -444,9 +439,6 @@
     "dify/prefer-react-component": {
       "count": 1
     },
-    "no-restricted-imports": {
-      "count": 1
-    },
     "react/no-object-type-as-default-prop": {
       "count": 1
     },
@@ -481,11 +473,6 @@
   },
   "web/app/components/app/configuration/config/index.tsx": {
     "react/jsx-no-useless-fragment": {
-      "count": 1
-    }
-  },
-  "web/app/components/app/configuration/configuration-view/index.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -687,21 +674,6 @@
   },
   "web/app/components/app/tracing/config-panel.tsx": {
     "react/no-array-index-key": {
-      "count": 1
-    }
-  },
-  "web/app/components/app/workflow-log/__tests__/detail.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/app/components/app/workflow-log/detail.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/app/components/app/workflow-log/list.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -1296,11 +1268,6 @@
       "count": 1
     }
   },
-  "web/app/components/base/float-right-container/index.tsx": {
-    "no-restricted-imports": {
-      "count": 2
-    }
-  },
   "web/app/components/base/form/components/base/base-form.tsx": {
     "typescript/no-explicit-any": {
       "count": 6
@@ -1705,11 +1672,6 @@
       "count": 3
     }
   },
-  "web/app/components/datasets/__tests__/creator-filter.spec.tsx": {
-    "react/no-object-type-as-default-prop": {
-      "count": 1
-    }
-  },
   "web/app/components/datasets/common/document-picker/document-list.tsx": {
     "typescript/no-misused-promises": {
       "count": 1
@@ -1879,11 +1841,6 @@
       "count": 1
     }
   },
-  "web/app/components/datasets/creator-filter.tsx": {
-    "dify/no-button-triggered-combobox": {
-      "count": 1
-    }
-  },
   "web/app/components/datasets/documents/components/list.tsx": {
     "react/no-object-type-as-default-prop": {
       "count": 1
@@ -2015,21 +1972,11 @@
       "count": 1
     }
   },
-  "web/app/components/datasets/documents/detail/completed/child-segment-detail.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/datasets/documents/detail/completed/child-segment-list.tsx": {
     "dify/prefer-react-component": {
       "count": 1
     },
     "typescript/no-misused-promises": {
-      "count": 1
-    }
-  },
-  "web/app/components/datasets/documents/detail/completed/common/__tests__/drawer.browser.spec.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -2041,11 +1988,6 @@
   "web/app/components/datasets/documents/detail/completed/common/chunk-content.tsx": {
     "react/exhaustive-effect-dependencies": {
       "count": 1
-    }
-  },
-  "web/app/components/datasets/documents/detail/completed/common/drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 2
     }
   },
   "web/app/components/datasets/documents/detail/completed/common/empty.tsx": {
@@ -2077,9 +2019,6 @@
     }
   },
   "web/app/components/datasets/documents/detail/completed/new-child-segment.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "typescript/no-misused-promises": {
       "count": 2
     }
@@ -2095,11 +2034,6 @@
     },
     "typescript/no-misused-promises": {
       "count": 2
-    }
-  },
-  "web/app/components/datasets/documents/detail/completed/segment-detail.tsx": {
-    "no-restricted-imports": {
-      "count": 1
     }
   },
   "web/app/components/datasets/documents/detail/completed/skeleton/full-doc-list-skeleton.tsx": {
@@ -2136,9 +2070,6 @@
     }
   },
   "web/app/components/datasets/documents/detail/new-segment.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "typescript/no-misused-promises": {
       "count": 2
     }
@@ -2740,11 +2671,6 @@
       "count": 1
     }
   },
-  "web/app/components/integrations/index.tsx": {
-    "dify/prefer-react-component": {
-      "count": 1
-    }
-  },
   "web/app/components/integrations/section-renderer.tsx": {
     "dify/prefer-react-component": {
       "count": 4
@@ -3034,16 +2960,6 @@
       "count": 1
     }
   },
-  "web/app/components/plugins/plugin-detail-panel/endpoint-modal.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/app/components/plugins/plugin-detail-panel/index.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/plugins/plugin-detail-panel/model-list.tsx": {
     "typescript/no-explicit-any": {
       "count": 1
@@ -3064,11 +2980,6 @@
       "count": 1
     },
     "react/no-object-type-as-default-prop": {
-      "count": 1
-    }
-  },
-  "web/app/components/plugins/plugin-detail-panel/strategy-detail.tsx": {
-    "no-restricted-imports": {
       "count": 1
     }
   },
@@ -3150,9 +3061,6 @@
     }
   },
   "web/app/components/plugins/plugin-detail-panel/trigger/event-detail-drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "react/no-array-index-key": {
       "count": 1
     },
@@ -3196,11 +3104,6 @@
   "web/app/components/plugins/plugin-page/plugin-tasks/index.tsx": {
     "typescript/no-misused-promises": {
       "count": 3
-    }
-  },
-  "web/app/components/plugins/readme-panel/drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 2
     }
   },
   "web/app/components/plugins/types.ts": {
@@ -3506,15 +3409,7 @@
       "count": 6
     }
   },
-  "web/app/components/tools/edit-custom-collection-modal/config-credentials.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/tools/edit-custom-collection-modal/index.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "react/no-array-index-key": {
       "count": 1
     },
@@ -3526,9 +3421,6 @@
     }
   },
   "web/app/components/tools/edit-custom-collection-modal/test-api.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "react/no-array-index-key": {
       "count": 1
     }
@@ -3538,25 +3430,12 @@
       "count": 1
     }
   },
-  "web/app/components/tools/mcp/detail/__tests__/content.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/app/components/tools/mcp/detail/content.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "typescript/no-floating-promises": {
       "count": 1
     },
     "typescript/no-misused-promises": {
       "count": 3
-    }
-  },
-  "web/app/components/tools/mcp/detail/provider-detail.tsx": {
-    "no-restricted-imports": {
-      "count": 1
     }
   },
   "web/app/components/tools/mcp/detail/tool-item.tsx": {
@@ -3591,9 +3470,6 @@
   },
   "web/app/components/tools/provider/detail.tsx": {
     "eslint-react/use-state": {
-      "count": 1
-    },
-    "no-restricted-imports": {
       "count": 1
     },
     "typescript/no-misused-promises": {
@@ -5410,41 +5286,6 @@
       "count": 1
     }
   },
-  "web/features/agent-v2/agent-detail/logs/__tests__/log-detail-panel.browser.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/features/agent-v2/agent-detail/logs/__tests__/log-detail-panel.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/features/agent-v2/agent-detail/logs/__tests__/log-tracing.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/features/agent-v2/agent-detail/logs/__tests__/page.browser.spec.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/features/agent-v2/agent-detail/logs/components/log-detail-panel.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
-  "web/features/agent-v2/agent-detail/logs/components/logs-table.tsx": {
-    "no-restricted-imports": {
-      "count": 2
-    }
-  },
-  "web/features/agent-v2/agent-detail/logs/page.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/features/agent-v2/agent-detail/monitoring/__tests__/tracing-configuration.spec.tsx": {
     "typescript/no-floating-promises": {
       "count": 1
@@ -5569,11 +5410,6 @@
       "count": 1
     }
   },
-  "web/features/agent-v2/external-agent/overview/test-run/index.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/features/agent-v2/external-agent/overview/test-run/use-test-files.ts": {
     "react/invariant": {
       "count": 1
@@ -5666,11 +5502,6 @@
       "count": 1
     }
   },
-  "web/features/contacts/management/contact-details-panel.tsx": {
-    "dify/no-button-triggered-combobox": {
-      "count": 1
-    }
-  },
   "web/features/contacts/management/directory-page.tsx": {
     "typescript/no-misused-promises": {
       "count": 2
@@ -5708,11 +5539,6 @@
   },
   "web/features/dify-builder/interactions/resource/index.tsx": {
     "typescript/no-misused-promises": {
-      "count": 1
-    }
-  },
-  "web/features/dify-builder/interactions/resource/knowledge-picker.tsx": {
-    "dify/no-button-triggered-combobox": {
       "count": 1
     }
   },
@@ -5838,11 +5664,6 @@
       "count": 1
     }
   },
-  "web/features/new-rag/documents/detail/tasks/drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 2
-    }
-  },
   "web/features/new-rag/documents/detail/tasks/task-row.tsx": {
     "react/refs": {
       "count": 1
@@ -5871,11 +5692,6 @@
       "count": 1
     }
   },
-  "web/features/new-rag/documents/tasks/documents-drawer.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    }
-  },
   "web/features/new-rag/documents/tasks/event-observer.tsx": {
     "react/exhaustive-effect-dependencies": {
       "count": 1
@@ -5895,9 +5711,6 @@
     }
   },
   "web/features/new-rag/overview/overview-activity.tsx": {
-    "no-restricted-imports": {
-      "count": 1
-    },
     "react/exhaustive-effect-dependencies": {
       "count": 1
     }
