@@ -854,11 +854,6 @@
       "count": 99
     }
   },
-  "web/app/components/base/chat/chat/__tests__/question.spec.tsx": {
-    "typescript/no-floating-promises": {
-      "count": 2
-    }
-  },
   "web/app/components/base/chat/chat/__tests__/use-chat-layout.spec.tsx": {
     "react/refs": {
       "count": 3
@@ -998,11 +993,6 @@
     "dify/feature-boundary": {
       "count": 2
     },
-    "react/exhaustive-effect-dependencies": {
-      "count": 1
-    }
-  },
-  "web/app/components/base/chat/chat/question.tsx": {
     "react/exhaustive-effect-dependencies": {
       "count": 1
     }
@@ -2380,9 +2370,6 @@
   "web/app/components/header/account-setting/data-source-page-new/card.tsx": {
     "typescript/no-floating-promises": {
       "count": 3
-    },
-    "typescript/no-misused-promises": {
-      "count": 1
     }
   },
   "web/app/components/header/account-setting/data-source-page-new/configure.tsx": {
@@ -2879,7 +2866,7 @@
   },
   "web/app/components/plugins/plugin-auth/authorized/index.tsx": {
     "typescript/no-misused-promises": {
-      "count": 5
+      "count": 4
     }
   },
   "web/app/components/plugins/plugin-auth/hooks/__tests__/use-credential.spec.ts": {
@@ -3105,11 +3092,6 @@
   },
   "web/app/components/rag-pipeline/components/chunk-card-list/index.tsx": {
     "react/no-array-index-key": {
-      "count": 1
-    }
-  },
-  "web/app/components/rag-pipeline/components/export-confirm-modal.tsx": {
-    "typescript/no-misused-promises": {
       "count": 1
     }
   },
@@ -3486,7 +3468,7 @@
       "count": 2
     },
     "typescript/no-misused-promises": {
-      "count": 2
+      "count": 1
     }
   },
   "web/app/components/workflow-app/components/workflow-header/index.tsx": {
@@ -4336,11 +4318,6 @@
     }
   },
   "web/app/components/workflow/nodes/human-input-v2/__tests__/debug-mode.browser.spec.tsx": {
-    "react/no-object-type-as-default-prop": {
-      "count": 1
-    }
-  },
-  "web/app/components/workflow/nodes/human-input-v2/__tests__/recipients-keyboard.browser.spec.tsx": {
     "react/no-object-type-as-default-prop": {
       "count": 1
     }
