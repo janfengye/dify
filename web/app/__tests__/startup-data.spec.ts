@@ -15,14 +15,16 @@ import { consoleQuery } from '@/service/console'
 import { prefetchQuery } from '@/service/prefetch-query'
 import { createSystemFeaturesFixture } from '@/test/console/system-features'
 import { getQueryClient } from '../get-query-client'
-import { appRoutes } from '../router'
+import { appRoutes } from '../routes/router'
 import {
   accountLoader,
   consoleLoader,
   namespacesLoader,
   pageDataLoader,
   systemFeaturesLoader,
-} from '../startup-data'
+} from '../routes/startup-loaders'
+
+vi.mock('@/i18n/locale-files', () => import('@/test/locale-files'))
 
 vi.mock('@/features/agent-v2/feature-flag', () => ({ isAgentV2Enabled: () => true }))
 

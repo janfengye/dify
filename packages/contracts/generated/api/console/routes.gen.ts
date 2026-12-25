@@ -241,6 +241,15 @@ export const consoleRoutes: ConsoleRoutes = {
       composer: {
         get: 'GET /agent/{agent_id}/composer',
         put: 'PUT /agent/{agent_id}/composer',
+        callAgents: {
+          get: 'GET /agent/{agent_id}/composer/call-agents',
+          references: { get: 'GET /agent/{agent_id}/composer/call-agents/references' },
+          byKind: {
+            byTargetId: {
+              card: { get: 'GET /agent/{agent_id}/composer/call-agents/{kind}/{target_id}/card' },
+            },
+          },
+        },
         candidates: { get: 'GET /agent/{agent_id}/composer/candidates' },
         validate: { post: 'POST /agent/{agent_id}/composer/validate' },
       },
@@ -288,15 +297,43 @@ export const consoleRoutes: ConsoleRoutes = {
           get: 'GET /agent/{agent_id}/log-exports/{task_id}',
           put: 'PUT /agent/{agent_id}/log-exports/{task_id}',
           cancel: { post: 'POST /agent/{agent_id}/log-exports/{task_id}/cancel' },
-          file: { get: 'GET /agent/{agent_id}/log-exports/{task_id}/file' },
+          downloadUrl: { post: 'POST /agent/{agent_id}/log-exports/{task_id}/download-url' },
         },
       },
       logSources: { get: 'GET /agent/{agent_id}/log-sources' },
       logs: {
         get: 'GET /agent/{agent_id}/logs',
+        agentCalls: {
+          bySourceCallId: {
+            get: 'GET /agent/{agent_id}/logs/agent-calls/{source_call_id}',
+            children: {
+              byCallId: {
+                files: {
+                  byFileId: {
+                    get: 'GET /agent/{agent_id}/logs/agent-calls/{source_call_id}/children/{call_id}/files/{file_id}',
+                  },
+                },
+              },
+            },
+          },
+        },
         identityOptions: { get: 'GET /agent/{agent_id}/logs/identity-options' },
         byConversationId: {
-          messages: { get: 'GET /agent/{agent_id}/logs/{conversation_id}/messages' },
+          messages: {
+            get: 'GET /agent/{agent_id}/logs/{conversation_id}/messages',
+            byMessageId: {
+              agentCalls: {
+                get: 'GET /agent/{agent_id}/logs/{conversation_id}/messages/{message_id}/agent-calls',
+                byCallId: {
+                  files: {
+                    byFileId: {
+                      get: 'GET /agent/{agent_id}/logs/{conversation_id}/messages/{message_id}/agent-calls/{call_id}/files/{file_id}',
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       },
       messages: { byMessageId: { get: 'GET /agent/{agent_id}/messages/{message_id}' } },
@@ -525,7 +562,9 @@ export const consoleRoutes: ConsoleRoutes = {
           get: 'GET /apps/{app_id}/conversation-log-exports/{task_id}',
           put: 'PUT /apps/{app_id}/conversation-log-exports/{task_id}',
           cancel: { post: 'POST /apps/{app_id}/conversation-log-exports/{task_id}/cancel' },
-          file: { get: 'GET /apps/{app_id}/conversation-log-exports/{task_id}/file' },
+          downloadUrl: {
+            post: 'POST /apps/{app_id}/conversation-log-exports/{task_id}/download-url',
+          },
         },
       },
       conversationVariables: { get: 'GET /apps/{app_id}/conversation-variables' },
@@ -603,6 +642,27 @@ export const consoleRoutes: ConsoleRoutes = {
       workflowAppLogs: {
         get: 'GET /apps/{app_id}/workflow-app-logs',
         identityOptions: { get: 'GET /apps/{app_id}/workflow-app-logs/identity-options' },
+        byWorkflowRunId: {
+          agentCallNodeExecutions: {
+            get: 'GET /apps/{app_id}/workflow-app-logs/{workflow_run_id}/agent-call-node-executions',
+          },
+          agentCalls: {
+            byCallId: {
+              files: {
+                byFileId: {
+                  get: 'GET /apps/{app_id}/workflow-app-logs/{workflow_run_id}/agent-calls/{call_id}/files/{file_id}',
+                },
+              },
+            },
+          },
+          nodeExecutions: {
+            byNodeExecutionId: {
+              agentCalls: {
+                get: 'GET /apps/{app_id}/workflow-app-logs/{workflow_run_id}/node-executions/{node_execution_id}/agent-calls',
+              },
+            },
+          },
+        },
       },
       workflowDictation: { post: 'POST /apps/{app_id}/workflow-dictation' },
       workflowFragment: { post: 'POST /apps/{app_id}/workflow-fragment' },
@@ -614,7 +674,7 @@ export const consoleRoutes: ConsoleRoutes = {
           get: 'GET /apps/{app_id}/workflow-log-exports/{task_id}',
           put: 'PUT /apps/{app_id}/workflow-log-exports/{task_id}',
           cancel: { post: 'POST /apps/{app_id}/workflow-log-exports/{task_id}/cancel' },
-          file: { get: 'GET /apps/{app_id}/workflow-log-exports/{task_id}/file' },
+          downloadUrl: { post: 'POST /apps/{app_id}/workflow-log-exports/{task_id}/download-url' },
         },
       },
       workflowRuns: {
@@ -635,6 +695,9 @@ export const consoleRoutes: ConsoleRoutes = {
           },
         },
         byWorkflowRunId: {
+          agentCallStatuses: {
+            get: 'GET /apps/{app_id}/workflow-runs/{workflow_run_id}/agent-call-statuses',
+          },
           agentNodes: {
             byNodeId: {
               sandbox: {
@@ -692,6 +755,7 @@ export const consoleRoutes: ConsoleRoutes = {
         draft: {
           get: 'GET /apps/{app_id}/workflows/draft',
           post: 'POST /apps/{app_id}/workflows/draft',
+          callAgentChecklist: { get: 'GET /apps/{app_id}/workflows/draft/call-agent-checklist' },
           conversationVariables: {
             get: 'GET /apps/{app_id}/workflows/draft/conversation-variables',
             post: 'POST /apps/{app_id}/workflows/draft/conversation-variables',
@@ -749,6 +813,19 @@ export const consoleRoutes: ConsoleRoutes = {
               agentComposer: {
                 get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/agent-composer',
                 put: 'PUT /apps/{app_id}/workflows/draft/nodes/{node_id}/agent-composer',
+                callAgents: {
+                  get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/agent-composer/call-agents',
+                  references: {
+                    get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/agent-composer/call-agents/references',
+                  },
+                  byKind: {
+                    byTargetId: {
+                      card: {
+                        get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/agent-composer/call-agents/{kind}/{target_id}/card',
+                      },
+                    },
+                  },
+                },
                 candidates: {
                   get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/agent-composer/candidates',
                 },
@@ -765,7 +842,21 @@ export const consoleRoutes: ConsoleRoutes = {
                   post: 'POST /apps/{app_id}/workflows/draft/nodes/{node_id}/agent-composer/validate',
                 },
               },
-              lastRun: { get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/last-run' },
+              lastRun: {
+                get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/last-run',
+                byNodeExecutionId: {
+                  agentCalls: {
+                    get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/last-run/{node_execution_id}/agent-calls',
+                    byCallId: {
+                      files: {
+                        byFileId: {
+                          get: 'GET /apps/{app_id}/workflows/draft/nodes/{node_id}/last-run/{node_execution_id}/agent-calls/{call_id}/files/{file_id}',
+                        },
+                      },
+                    },
+                  },
+                },
+              },
               run: { post: 'POST /apps/{app_id}/workflows/draft/nodes/{node_id}/run' },
               trigger: {
                 run: { post: 'POST /apps/{app_id}/workflows/draft/nodes/{node_id}/trigger/run' },
